@@ -1,51 +1,55 @@
 # InsaneCraft Reforged
 
-Home of the InsaneCraft Reforged modpack's releases and of its updater.
+Releases and patch notes of the InsaneCraft Reforged modpack, and the small updater that keeps your profile current.
 
-* **Patch notes:** every release on the [Releases page](https://github.com/Deadman6392/InsanecraftReforged/releases) carries its notes.
-* **Updating:** a profile that has the updater brings itself up to date when you press Play. The files named
-  `files.pack`, `manifest.txt` and `latest.txt` on the Releases page are what the updater reads; you do not need to
-  download them yourself.
+| I want to... | Go here |
+|---|---|
+| Read what changed | [Latest patch notes](https://github.com/Deadman6392/InsanecraftReforged/releases/latest) · [all releases](https://github.com/Deadman6392/InsanecraftReforged/releases) |
+| Update my game | Press **Play**. A profile with the updater brings itself up to date. |
+| Know what the updater does to my PC | Read on. |
 
-## The updater
+> You never need to download `files.pack`, `manifest.txt`, `latest.txt` or `latest.sig` from the Releases page.
+> Those are for the updater.
 
-A small Forge 1.12.2 add-on that keeps an InsaneCraft Reforged profile on the current release. This page is for
-anyone who wants to know what it does on their PC before running it. The full source is in `src/`.
+## How updating works
 
-## What it does
+1. You press **Play**.
+2. Before any mod loads, the updater asks this page which release is current.
+3. **Already current:** the game starts as usual.
+   **Behind:** a window shows the patch notes and a progress bar while the changed files are downloaded.
+4. If mods were replaced, the game closes once. Press **Play** again and you are on the new release.
 
-When you press Play, before the game loads any mod, it asks this repository's Releases page which release is current.
-If your profile is already on it, nothing happens. Otherwise a window shows the patch notes and a progress bar, the
-changed files are downloaded and put in place, and you press Play again.
+If this site cannot be reached, the game simply starts.
 
-## What it touches, and what it never touches
+## What happens to my files
 
-* It writes only inside the profile folder of the game.
-* Mods that belong to the pack are replaced or removed to match the release.
-* A config file is replaced only when the release changed that file. Your other settings stay.
-* **Never touched:** your worlds (`saves`), screenshots, `options.txt` and `optionsof.txt` (keys, video settings),
-  logs, and any file the pack never shipped: mods you added yourself, OptiFine, shader packs, resource packs.
-* Before it replaces or removes a file that you had changed, it puts your copy in
-  `icupdater/backup/<date>-before-<version>/`.
-* `enabled=false` in `icupdater/updater.properties` turns it off. So does deleting `mods/!!icupdater-1.0.0.jar`.
+| | |
+|---|---|
+| **Never touched** | Your worlds (`saves`), screenshots, key and video settings (`options.txt`, `optionsof.txt`), logs |
+| **Never touched** | Anything the pack did not ship: mods you added, OptiFine, shader packs, resource packs |
+| **Updated** | The pack's own mods, to match the release |
+| **Updated only if the release changed them** | Config files. Your other settings stay. |
+| **Backed up first** | Any pack file you had changed yourself, into `icupdater/backup/<date>-before-<version>/` |
 
-## Why it is safe to let it download
+The updater writes only inside the game's profile folder.
 
-* Downloads come only over https from this repository's releases.
-* The file that names the current release is signed. The updater carries the public key and ignores anything that
-  is not signed by the pack's maintainers, so nobody else can hand it a different file, not even with access to the
-  download server.
-* Every downloaded file is checked against a SHA-256 from that signed list before it is used.
-* It sends nothing about you or your PC: the only requests are plain downloads of release files.
-* It contains no native code and no executable. It is 12 Java classes that you can read here and build yourself with
-  `gradlew build`.
+## Is it safe?
 
-## What it does not do
+- **Downloads come from here only**, over https, from this repository's releases.
+- **Releases are signed.** The updater carries the public key and ignores anything not signed by the pack's
+  maintainers, so nobody else can hand it a different file.
+- **Every file is checked** against a SHA-256 from the signed list before it is used.
+- **Nothing about you is sent.** The only requests are plain downloads of release files.
+- **No background program.** It runs for a moment when the game starts and is done. It does not start with Windows
+  and does nothing while you play.
+- **Readable.** No native code and no executable: 12 Java classes in [`src/`](src/main/java) that you can read and
+  build yourself with `gradlew build`.
 
-It does not run in the background, does not start with Windows, does not update anything outside the profile folder,
-and does nothing while you play. It runs for a moment at game start and is done.
+## Turning it off
+
+Set `enabled=false` in `icupdater/updater.properties`, or delete `mods/!!icupdater-1.0.0.jar`.
 
 ## If something goes wrong
 
-If the download site cannot be reached the game simply starts. `icupdater/updater.log` in the profile folder says
-what happened on each start.
+`icupdater/updater.log` in the profile folder says what happened on each start. Your changed files are in
+`icupdater/backup/`.
